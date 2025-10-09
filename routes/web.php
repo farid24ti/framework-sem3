@@ -8,6 +8,8 @@ use App\Http\Controllers\HomeController;
 
 use App\Http\Controllers\PegawaiController;
 
+use App\Http\Controllers\AuthController;
+
 Route::get('/', [PegawaiController::class, 'index']);
 
 
@@ -33,6 +35,18 @@ Route::get('/about', function () {
 
 Route::get('/mahasiswa/{param1}', [MahasiswaController::class, 'show']);
 
-Route::get('/home',[HomeController::class,'index']);
+//Route::get('/home',[HomeController::class,'index']);
 
 Route::get('/pegawai', [PegawaiController::class, 'index']);
+
+// Route::get('/', function () {
+//     return view('simple-home');
+// });
+
+Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+Route::post('/signup',[HomeController::class,'signup'])->name('home.signup');
+
+Route::get('/auth', [AuthController::class, 'index'])->name('auth.index');
+
+Route::post('/auth/login',[AuthController::class,'login'])->name('auth.login');
